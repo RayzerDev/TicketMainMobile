@@ -1,11 +1,11 @@
 import {View, Text} from "react-native";
-import {NavigationMenu} from "../components/NavigationMenu";
+import React from "react";
+import {Template} from "./Template";
 
 export const Home = () => {
     return (
-        <View>
+        <Template>
             <Text>Home</Text>
-            <NavigationMenu />
-        </View>
+        </Template>
     )
 }
