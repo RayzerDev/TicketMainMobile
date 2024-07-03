@@ -1,10 +1,10 @@
 import { NavigationContainer } from '@react-navigation/native';
-import RootNavigator from "./src/navigation/RootNavigation";
+import {AppStackNavigation} from "./src/navigation/RootNavigation";
 
 export const App = () => {
   return (
       <NavigationContainer>
-        <RootNavigator />
+          <AppStackNavigation />
       </NavigationContainer>
   )
 }

@@ -8,15 +8,15 @@ export type RootStackParamList = {
     Billets: undefined,
 }
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+export const AppStack = createNativeStackNavigator<RootStackParamList>();
 
-export default function RootNavigator() {
+export const AppStackNavigation = () => {
     return (
-        <Stack.Navigator initialRouteName={'Home'}>
-            <Stack.Screen name="Home" component={Home} />
-            <Stack.Screen name="Profil" component={Profil} />
-            <Stack.Screen name="Evenements" component={Evenements} />
-            <Stack.Screen name="Billets" component={Billets} />
-        </Stack.Navigator>
-    );
+        <AppStack.Navigator initialRouteName={"Home"}>
+            <AppStack.Screen name={"Home"} component={Home} options={{ headerShown: false }} />
+            <AppStack.Screen name={"Profil"} component={Profil} options={{ headerShown: false }} />
+            <AppStack.Screen name={"Billets"} component={Billets} options={{ headerShown: false }} />
+            <AppStack.Screen name={"Evenements"} component={Evenements} options={{ headerShown: false }} />
+        </AppStack.Navigator>
+    )
 }
