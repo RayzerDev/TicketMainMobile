@@ -2,9 +2,8 @@ import {useNavigation} from "@react-navigation/native";
 import {StackNavigationProp} from "@react-navigation/stack";
 import {RootStackParamList} from "../navigation/RootNavigation";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
-import Icon from "react-native-vector-icons/MaterialIcons";
 import React from "react";
-
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 
 export const Header = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>()
@@ -12,7 +11,7 @@ export const Header = () => {
     return (
         <View style={styles.headerContainer}>
             <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-                <Icon name="home" size={24} color="#000"/>
+                <HomeOutlinedIcon />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Home')}>
                 <Text style={styles.title}>Ticket Main</Text>
