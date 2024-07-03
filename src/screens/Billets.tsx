@@ -1,9 +1,11 @@
 import {View, Text} from "react-native";
+import {Template} from "./Template";
+import React from "react";
 
 export const Billets = () => {
     return (
-        <View>
+        <Template>
             <Text>Billets</Text>
-        </View>
+        </Template>
     )
 }
