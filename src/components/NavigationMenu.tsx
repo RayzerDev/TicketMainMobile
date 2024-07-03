@@ -3,7 +3,9 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from "../navigation/RootNavigation";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { Event, ConfirmationNumber, AccountBox } from "@mui/icons-material";
+import EventIcon from '@mui/icons-material/Event';
+import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
+import AccountBoxOutlinedIcon from '@mui/icons-material/AccountBoxOutlined';
 
 export const NavigationMenu = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -12,17 +14,17 @@ export const NavigationMenu = () => {
     return (
         <View style={styles.menuContainer}>
             <TouchableOpacity style={styles.button} onPress={() => { navigation.navigate('Evenements'); setValue(0); }}>
-                <Event />
+                <EventIcon />
                 <Text style={styles.label}>Evenements</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={() => { navigation.navigate('Billets'); setValue(1); }}>
-                <ConfirmationNumber />
+                <ConfirmationNumberOutlinedIcon />
                 <Text style={styles.label}>Billets</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={() => { navigation.navigate('Profil'); setValue(2); }}>
-                <AccountBox />
+                <AccountBoxOutlinedIcon />
                 <Text style={styles.label}>Profil</Text>
             </TouchableOpacity>
         </View>
