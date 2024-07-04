@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { fetchEvents } from "../api/EventAPI";
-import { Event } from "../types";
 import {Template} from "./Template";
-import {StyleSheet, View, Text} from "react-native";
+import {StyleSheet, View, Text, TouchableOpacity} from "react-native";
+import {useNavigation} from "@react-navigation/native";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {RootStackParamList} from "../navigation/RootNavigation";
+import {Evenement} from "../types";
 
 
 export const Evenements = () => {
-    const [events, setEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<Evenement[]>([]);
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
     useEffect(() => {
         fetchEvents().then((data) => {
@@ -17,7 +21,11 @@ export const Evenements = () => {
     return (
         <Template>
             {events.map((event, index) => (
-                <View key={index} style={styles.container}>
+                <TouchableOpacity
+                    key={index}
+                    style={styles.container}
+                    onPress={() => navigation.navigate('EventDetails', { event } )}
+                >
                     <Text style={styles.title}>
                         {event.titre}
                     </Text>
@@ -27,7 +35,7 @@ export const Evenements = () => {
                     <Text style={styles.description}>
                         {event.description}
                     </Text>
-                </View>
+                </TouchableOpacity>
             ))}
         </Template>
     );
