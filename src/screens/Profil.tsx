@@ -74,6 +74,7 @@ export const Profil = () => {
                 <View style={styles.container}>
                     <Text style={styles.title}>Client Information</Text>
                     <Text style={styles.infoText}>Email: {authService.user.email}</Text>
+                    <Text style={styles.infoText}>Rôle: {authService.user.role}</Text>
                     <Text style={styles.infoText}>Nom: {authService.client.nom}</Text>
                     <Text style={styles.infoText}>Prenom: {authService.client.prenom}</Text>
                     <Text style={styles.infoText}>Adresse: {authService.client.adresse}</Text>

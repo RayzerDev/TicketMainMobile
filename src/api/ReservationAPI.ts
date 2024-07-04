@@ -44,8 +44,9 @@ export const getQRCode = async (reservationId): Promise<String> => {
         .catch(error => Promise.reject(new Error(error.message)));
 };
 
-export const verifyQRCode = async (content): Promise<String> => {
+export const verifyQRCode = async (content): Promise<any> => {
     const url = `${BASE_URL}/verify-qr-code`
+    console.log(JSON.stringify({qr_code: content}))
     return fetch(url, {
         method: 'POST',
         headers: {
@@ -59,7 +60,7 @@ export const verifyQRCode = async (content): Promise<String> => {
             if (Object.keys(data).includes("error")) {
                 return Promise.reject(new Error(data.error));
             } else {
-                return data.data as String;
+                return data;
             }
         })
         .catch(error => Promise.reject(new Error(error.message)));

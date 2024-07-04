@@ -2,6 +2,7 @@ import {PermissionsAndroid, Alert, Platform, Text, StyleSheet, SafeAreaView, Scr
 import React, {useState} from "react";
 import {Template} from "./Template";
 import {Header, NavigationMenu} from "../components";
+import {verifyQRCode} from "../api/ReservationAPI";
 
 export const QRCode = () => {
     const [isScanning, setIsScanning] = useState(true);
@@ -76,21 +77,24 @@ export const QRCode = () => {
     const {hasPermission} = useCameraPermission()
     const codeScanner = useCodeScanner({
         codeTypes: ['qr', 'ean-13'],
-        onCodeScanned: (codes) => {
+        onCodeScanned: async (codes) => {
             setIsScanning(false);
-            Alert.alert(
-                "QRCode trouvé",
-                codes[0].value,
-                [
-                    {text: "OK", onPress: () => setIsScanning(true)}
-                ],
-                {cancelable: false}
-            );
-
-            return null;
-
+            try {
+                const response = await verifyQRCode(codes[0].value);
+                console.log(response);
+                Alert.alert(
+                    "Succès",
+                    response.message,
+                    [
+                        {text: "OK", onPress: () => setIsScanning(true)}
+                    ],
+                    {cancelable: false}
+                );
+            } catch (error) {
+                console.error(error);
+            }
         }
-    })
+    });
 
     if (!hasPermission) return <PermissionsPage/>
     if (device == null) return <NoCameraDeviceError/>
