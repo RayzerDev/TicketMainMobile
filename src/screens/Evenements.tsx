@@ -1,13 +1,17 @@
+import {useNavigation} from "@react-navigation/native";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {RootStackParamList} from "../navigation/RootNavigation";
+import {Evenement} from "../types";
 import React, {useEffect, useState} from "react";
 import {fetchEvents} from "../api/EventAPI";
-import {Event} from "../types";
 import {Template} from "./Template";
 import {Card} from "react-native-paper";
 import {StyleSheet, Text} from "react-native";
 
 
 export const Evenements = () => {
-    const [events, setEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<Evenement[]>([]);
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
     useEffect(() => {
         fetchEvents().then((data) => {
@@ -18,6 +22,21 @@ export const Evenements = () => {
     return (
         <Template>
             {events.map((event, index) => (
+                <TouchableOpacity
+                    key={index}
+                    style={styles.container}
+                    onPress={() => navigation.navigate('EventDetails', { event } )}
+                >
+                    <Text style={styles.title}>
+                        {event.titre}
+                    </Text>
+                    <Text style={styles.subtitle}>
+                        {event.type}
+                    </Text>
+                    <Text style={styles.description}>
+                        {event.description}
+                    </Text>
+                </TouchableOpacity>
                 <Card key={index} style={styles.container}>
                     <Card.Title title={event.titre} subtitle={event.type}/>
                     <Card.Content>
