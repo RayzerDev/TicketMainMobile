@@ -24,10 +24,14 @@ export const Billets = () => {
     }, []);
 
 
-    const handlePress = async (reservationId: number) => {
+    const handlePress = async (reservation: Reservation) => {
+        setQrCode(null);
         try {
-            const response = await getQRCode(reservationId);
-            setQrCode(response.qr_code);
+            if (reservation.statut == "BILLET_EDITE") {
+                console.log("Génération billet")
+                const response = await getQRCode(reservation.id);
+                setQrCode(response.qr_code);
+            }
             setIsModalVisible(true);
         } catch (error) {
             console.error(error);
@@ -41,20 +45,20 @@ export const Billets = () => {
     return (
         <Template>
             {reservations.map((reservation, index) => (
-                <TouchableOpacity key={index} onPress={() => handlePress(reservation.id)}>
+                <TouchableOpacity key={index} onPress={() => handlePress(reservation)}>
                     <Card style={styles.container}>
                         <Card.Content>
                             <Text variant="h5" component="div">
                                 {reservation.evenement.titre}
                             </Text>
                             <Text sx={{mb: 1.5}} color="text.secondary">
-                                {reservation.evenement.type}
+                                Type: {reservation.evenement.type}
                             </Text>
                             <Text sx={{mb: 1.5}} color="text.secondary">
-                                {reservation.statut}
+                                Statut: {reservation.statut}
                             </Text>
                             <Text variant="body2">
-                                {reservation.nb_billets}
+                                Nombre de billets: {reservation.nb_billets}
                             </Text>
                         </Card.Content>
                     </Card>
@@ -77,6 +81,7 @@ export const Billets = () => {
                         backgroundColor="white"
                         style={styles.qrCode}
                     />}
+                    {!qrCode && <Text>Votre billet n'est pas édité. Vérifié le statut.</Text>}
                     <Button mode="contained" onPress={() => setIsModalVisible(!isModalVisible)} style={{margin: 10}}>
                         Fermer
                     </Button>
