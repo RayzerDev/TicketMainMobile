@@ -1,7 +1,5 @@
 import { Evenement } from "../types";
 
-
-
 const BASE_URL = "http://192.168.247.77:8000/api"
 
 export const fetchEvents = async (): Promise<Evenement[]> => {

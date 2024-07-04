@@ -37,7 +37,7 @@ export const NavigationMenu = () => {
                         navigation.navigate('QRCode');
                         setValue(2);
                     }}>
-                        <Image source={require('../../assets/icons/billet.png')} style={{width: 24, height: 24}}/>
+                        <Image source={require('../../assets/icons/qr-code.png')} style={{width: 24, height: 24}}/>
                         <Text style={styles.label}>QRCode</Text>
                     </TouchableOpacity>
                 )

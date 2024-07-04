@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { fetchEvents } from "../api/EventAPI";
-import {Template} from "./Template";
-import {StyleSheet, View, Text, TouchableOpacity} from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import {StackNavigationProp} from "@react-navigation/stack";
 import {RootStackParamList} from "../navigation/RootNavigation";
 import {Evenement} from "../types";
+import React, {useEffect, useState} from "react";
+import {fetchEvents} from "../api/EventAPI";
+import {Template} from "./Template";
+import {Card} from "react-native-paper";
+import {StyleSheet, Text, TouchableOpacity} from "react-native";
 
 
 export const Evenements = () => {
