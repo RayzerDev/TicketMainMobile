@@ -6,7 +6,7 @@ import React, {useEffect, useState} from "react";
 import {fetchEvents} from "../api/EventAPI";
 import {Template} from "./Template";
 import {Card} from "react-native-paper";
-import {StyleSheet, Text} from "react-native";
+import {StyleSheet, Text, TouchableOpacity} from "react-native";
 
 
 export const Evenements = () => {
@@ -37,14 +37,6 @@ export const Evenements = () => {
                         {event.description}
                     </Text>
                 </TouchableOpacity>
-                <Card key={index} style={styles.container}>
-                    <Card.Title title={event.titre} subtitle={event.type}/>
-                    <Card.Content>
-                        <Text variant="body2">
-                            {event.description}
-                        </Text>
-                    </Card.Content>
-                </Card>
             ))}
         </Template>
     );
