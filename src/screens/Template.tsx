@@ -1,5 +1,5 @@
 import React from 'react';
-import {SafeAreaView, StyleSheet} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet} from 'react-native';
 import {Header, NavigationMenu} from "../components";
 
 type TemplateProps = {
@@ -12,7 +12,10 @@ export const Template = ({children} : TemplateProps) => {
 
             <Header />
 
-            {children}
+            <ScrollView>
+                {children}
+            </ScrollView>
+
 
             <NavigationMenu />
 
