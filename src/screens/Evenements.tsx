@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { fetchEvents } from "../api/EventAPI";
-import { Event } from "../types";
+import React, {useEffect, useState} from "react";
+import {fetchEvents} from "../api/EventAPI";
+import {Event} from "../types";
 import {Template} from "./Template";
-import {StyleSheet, View, Text} from "react-native";
+import {Card} from "react-native-paper";
+import {StyleSheet, Text} from "react-native";
 
 
 export const Evenements = () => {
@@ -17,17 +18,14 @@ export const Evenements = () => {
     return (
         <Template>
             {events.map((event, index) => (
-                <View key={index} style={styles.container}>
-                    <Text style={styles.title}>
-                        {event.titre}
-                    </Text>
-                    <Text style={styles.subtitle}>
-                        {event.type}
-                    </Text>
-                    <Text style={styles.description}>
-                        {event.description}
-                    </Text>
-                </View>
+                <Card key={index} style={styles.container}>
+                    <Card.Title title={event.titre} subtitle={event.type}/>
+                    <Card.Content>
+                        <Text variant="body2">
+                            {event.description}
+                        </Text>
+                    </Card.Content>
+                </Card>
             ))}
         </Template>
     );

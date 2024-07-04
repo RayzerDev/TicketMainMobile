@@ -1,6 +1,6 @@
 import {ANONYMOUS_CLIENT, ANONYMOUS_USER, Client, LoginRequest, RegisterRequest, User} from "../types/user.model";
 
-export const BASE_URL: string = "http://localhost:8000/api";
+export const BASE_URL: string = "http://192.168.130.10:8000/api";
 
 interface RequestInit {
     method?: string;
@@ -32,8 +32,7 @@ class AuthService {
             body: JSON.stringify(loginRequest)
         });
         const data = await response.json();
-        const user = {...data.data.user, jwtToken: data.authorisation.token};
-        this.user = user;
+        this.user = {...data.data.user, jwtToken: data.authorisation.token};
     };
 
     register = async (registerRequest: RegisterRequest) => {
