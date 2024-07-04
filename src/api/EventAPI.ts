@@ -1,5 +1,6 @@
 import { Evenement } from "../types";
 
+const BASE_URL = "http://192.168.130.10:8000/api"
 
 
 const BASE_URL = "http://192.168.247.77:8000/api"

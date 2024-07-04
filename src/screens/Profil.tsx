@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
-import { authService } from '../services/AuthService';
-import {Client, LoginRequest, RegisterRequest} from "../types/user.model";
-import { Reservation } from "../types/reservation.model";
+import React, {useState, useEffect} from 'react';
+import {useForm} from 'react-hook-form';
+import {View, Text, TextInput, Button, StyleSheet} from 'react-native';
+import {authService} from '../services/AuthService';
+import {LoginRequest, RegisterRequest} from "../types/user.model";
+import {Reservation} from "../types";
 import {Template} from "./Template";
 
 export const Profil = () => {
     const [mode, setMode] = useState<'login' | 'register'>('login');
-    const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<FormValues>();
+    const {register, handleSubmit, setValue, watch, formState: {errors}} = useForm<FormValues>();
     const [isLogged, setIsLogged] = useState(false);
 
     type FormValues = {
@@ -33,13 +33,13 @@ export const Profil = () => {
     }, []);
 
     useEffect(() => {
-        register('email', { required: true });
-        register('nom', { required: mode === 'register' });
-        register('prenom', { required: mode === 'register' });
-        register('adresse', { required: mode === 'register' });
-        register('ville', { required: mode === 'register' });
-        register('code_postal', { required: mode === 'register' });
-        register('password', { required: true });
+        register('email', {required: true});
+        register('nom', {required: mode === 'register'});
+        register('prenom', {required: mode === 'register'});
+        register('adresse', {required: mode === 'register'});
+        register('ville', {required: mode === 'register'});
+        register('code_postal', {required: mode === 'register'});
+        register('password', {required: true});
     }, [register, mode]);
 
     const onSubmit = async (data: FormValues) => {
@@ -74,6 +74,7 @@ export const Profil = () => {
                 <View style={styles.container}>
                     <Text style={styles.title}>Client Information</Text>
                     <Text style={styles.infoText}>Email: {authService.user.email}</Text>
+                    <Text style={styles.infoText}>Rôle: {authService.user.role}</Text>
                     <Text style={styles.infoText}>Nom: {authService.client.nom}</Text>
                     <Text style={styles.infoText}>Prenom: {authService.client.prenom}</Text>
                     <Text style={styles.infoText}>Adresse: {authService.client.adresse}</Text>
@@ -82,7 +83,7 @@ export const Profil = () => {
                     <Button title="Logout" onPress={async () => {
                         await authService.logout();
                         setIsLogged(false);
-                    }} />
+                    }}/>
                 </View>
             ) : (
                 <View style={styles.container}>
@@ -134,8 +135,9 @@ export const Profil = () => {
                         secureTextEntry
                     />
                     {errors.password && <Text style={styles.errorText}>Password is required</Text>}
-                    <Button title={mode === 'login' ? 'Login' : 'Register'} onPress={handleSubmit(onSubmit)} />
-                    <Button title={mode === 'login' ? 'Register' : 'Login'} onPress={() => setMode(mode === 'login' ? 'register' : 'login')} />
+                    <Button title={mode === 'login' ? 'Login' : 'Register'} onPress={handleSubmit(onSubmit)}/>
+                    <Button title={mode === 'login' ? 'Register' : 'Login'}
+                            onPress={() => setMode(mode === 'login' ? 'register' : 'login')}/>
                 </View>
             )}
         </Template>
