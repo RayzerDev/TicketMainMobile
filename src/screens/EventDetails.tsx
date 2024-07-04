@@ -1,14 +1,69 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Modal, TextInput, Button } from 'react-native';
 import { Template } from "./Template";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../navigation/RootNavigation";
 import { Artiste, Prix } from "../types";
+import {authService} from "../services/AuthService";
+
+// Define the ReservationModal component here or import it if it's in another file
+const ReservationModal = ({ visible, onClose, prix }) => {
+    const [quantite, setQuantite] = useState<string>('');
+
+    const reserver = () => {
+        const quantiteNumber = Number(quantite);
+        if (quantiteNumber > 0 && quantiteNumber <= prix.places_restantes) {
+            onClose();
+            console.log("Réserver");
+        } else {
+            console.log('Quantité invalide');
+        }
+    };
+
+    return (
+        <Modal
+            animationType="slide"
+            transparent={true}
+            visible={visible}
+            onRequestClose={onClose}
+        >
+            <View style={modalStyles.centeredView}>
+                <View style={modalStyles.modalView}>
+                    <Text>Catégorie : {prix.categorie}</Text>
+                    <Text>Nombre total de places : {prix.nombre}</Text>
+                    <Text>Places restantes : {prix.places_restantes}</Text>
+                    <Text>Prix unitaire : {prix.valeur}</Text>
+                    <TextInput
+                        style={modalStyles.input}
+                        placeholder="Quantité"
+                        keyboardType="numeric"
+                        value={quantite}
+                        onChangeText={setQuantite}
+                    />
+                    <Button title="Réserver" onPress={reserver} />
+                    <Button title="Fermer" onPress={onClose} />
+                </View>
+            </View>
+        </Modal>
+    );
+};
 
 const EventDetails = ({ route }) => {
     const { event } = route.params;
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const [modalVisible, setModalVisible] = useState(false);
+    const [selectedPrix, setSelectedPrix] = useState<Prix | null>(null);
+
+    const openModal = (prix: Prix) => {
+        setSelectedPrix(prix);
+        setModalVisible(true);
+    };
+
+    const closeModal = () => {
+        setModalVisible(false);
+        setSelectedPrix(null);
+    };
 
     return (
         <Template>
@@ -38,9 +93,22 @@ const EventDetails = ({ route }) => {
                         <View key={index} style={styles.listItem}>
                             <Text style={styles.priceCategory}>{prix.categorie}</Text>
                             <Text style={styles.priceInfo}>{prix.nombre} places - {prix.valeur} €</Text>
+                            {
+                                authService.user.id !== -1 && (
+                                     <Button title="Réserver" onPress={() => openModal(prix)} />
+                                )
+                            }
+
                         </View>
                     ))}
                 </View>
+                {selectedPrix && (
+                    <ReservationModal
+                        visible={modalVisible}
+                        onClose={closeModal}
+                        prix={selectedPrix}
+                    />
+                )}
             </View>
         </Template>
     );
@@ -98,6 +166,37 @@ const styles = StyleSheet.create({
     },
     priceInfo: {
         fontSize: 14,
+    },
+});
+
+const modalStyles = StyleSheet.create({
+    centeredView: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modalView: {
+        margin: 20,
+        backgroundColor: 'white',
+        borderRadius: 20,
+        padding: 35,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 4,
+        elevation: 5,
+    },
+    input: {
+        height: 40,
+        borderColor: 'gray',
+        borderWidth: 1,
+        marginBottom: 10,
+        paddingHorizontal: 10,
+        width: 200,
     },
 });
 
