@@ -1,13 +1,16 @@
-import React, {useEffect, useState} from "react";
-import {fetchEvents} from "../api/EventAPI";
-import {Event} from "../types";
+import React, { useEffect, useState } from "react";
+import { fetchEvents } from "../api/EventAPI";
 import {Template} from "./Template";
-import {Card} from "react-native-paper";
-import {StyleSheet, Text} from "react-native";
+import {StyleSheet, View, Text, TouchableOpacity} from "react-native";
+import {useNavigation} from "@react-navigation/native";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {RootStackParamList} from "../navigation/RootNavigation";
+import {Evenement} from "../types";
 
 
 export const Evenements = () => {
-    const [events, setEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<Evenement[]>([]);
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
     useEffect(() => {
         fetchEvents().then((data) => {
@@ -18,14 +21,21 @@ export const Evenements = () => {
     return (
         <Template>
             {events.map((event, index) => (
-                <Card key={index} style={styles.container}>
-                    <Card.Title title={event.titre} subtitle={event.type}/>
-                    <Card.Content>
-                        <Text variant="body2">
-                            {event.description}
-                        </Text>
-                    </Card.Content>
-                </Card>
+                <TouchableOpacity
+                    key={index}
+                    style={styles.container}
+                    onPress={() => navigation.navigate('EventDetails', { event } )}
+                >
+                    <Text style={styles.title}>
+                        {event.titre}
+                    </Text>
+                    <Text style={styles.subtitle}>
+                        {event.type}
+                    </Text>
+                    <Text style={styles.description}>
+                        {event.description}
+                    </Text>
+                </TouchableOpacity>
             ))}
         </Template>
     );

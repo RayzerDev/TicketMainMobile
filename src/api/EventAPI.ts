@@ -1,8 +1,10 @@
-import { Event } from "../types";
+import { Evenement } from "../types";
 
-const BASE_URL = "http://192.168.130.10:8000/api"
 
-export const fetchEvents = async (): Promise<Event[]> => {
+
+const BASE_URL = "http://192.168.247.77:8000/api"
+
+export const fetchEvents = async (): Promise<Evenement[]> => {
     const url = `${BASE_URL}/evenements`
     return fetchData(url);
 };
