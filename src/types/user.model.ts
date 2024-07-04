@@ -58,3 +58,14 @@ export interface LoginRequest {
   email: string;
   password: string;
 }
+
+export interface RegisterRequest {
+  email: string;
+  nom: string;
+  prenom: string;
+  adresse: string;
+  ville: string;
+  code_postal: string;
+  password: string;
+}
+
