@@ -73,12 +73,12 @@ export const Profil = () => {
             {isLogged ? (
                 <View style={styles.container}>
                     <Text style={styles.title}>Client Information</Text>
-                    <Text>Email: {authService.user.email}</Text>
-                    <Text>Nom: {authService.client.nom}</Text>
-                    <Text>Prenom: {authService.client.prenom}</Text>
-                    <Text>Adresse: {authService.client.adresse}</Text>
-                    <Text>Ville: {authService.client.ville}</Text>
-                    <Text>Code Postal: {authService.client.code_postal}</Text>
+                    <Text style={styles.infoText}>Email: {authService.user.email}</Text>
+                    <Text style={styles.infoText}>Nom: {authService.client.nom}</Text>
+                    <Text style={styles.infoText}>Prenom: {authService.client.prenom}</Text>
+                    <Text style={styles.infoText}>Adresse: {authService.client.adresse}</Text>
+                    <Text style={styles.infoText}>Ville: {authService.client.ville}</Text>
+                    <Text style={styles.infoText}>Code Postal: {authService.client.code_postal}</Text>
                     <Button title="Logout" onPress={async () => {
                         await authService.logout();
                         setIsLogged(false);
@@ -164,4 +164,8 @@ const styles = StyleSheet.create({
         color: 'red',
         marginBottom: 10,
     },
+    infoText: {
+        marginVertical: 10,
+
+    }
 });
